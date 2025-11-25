@@ -1,0 +1,64 @@
+/* style.css - minimal modern responsive layout */
+:root {
+  --max-w: 1100px;
+  --accent: #2b7a78;
+  --muted: #657580;
+  --bg: #f7fafc;
+  --card: #fff;
+  --radius: 8px;
+  --pad: 16px;
+  --shadow: 0 6px 18px rgba(33,33,33,0.06);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#0b2b2b;line-height:1.4}
+.container{max-width:var(--max-w);margin:0 auto;padding:20px}
+
+.site-header{background:#fff;border-bottom:1px solid #eee}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.site-header h1{margin:0;font-size:1.2rem}
+.site-header a{color:var(--accent);text-decoration:none}
+nav a{margin-left:10px;color:var(--muted);font-size:0.95rem}
+
+/* Grid for event cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:20px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:160px;object-fit:cover}
+.card-body{padding:14px;flex:1;display:flex;flex-direction:column}
+.card-body h3{margin:0 0 8px}
+.card-body .meta{color:var(--muted);font-size:0.9rem;margin-bottom:8px}
+.card-body p{flex:1;margin:0 0 10px}
+.card-actions{display:flex;gap:8px;align-items:center}
+
+/* Buttons */
+.btn{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.notice{color:green}
+
+/* auth and admin styles */
+.auth-page{display:flex;justify-content:center;padding:40px}
+.auth-box{width:100%;max-width:520px;background:var(--card);padding:20px;border-radius:8px;box-shadow:var(--shadow)}
+.auth-box input, .auth-box textarea{width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ddd}
+.tabs{display:flex;gap:8px;margin-bottom:8px}
+.tab{padding:8px 12px;border:none;background:#f2f7f7;border-radius:6px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff}
+
+/* admin */
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.admin-card{padding:12px}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th, .admin-table td{border-bottom:1px solid #eee;padding:8px;text-align:left;font-size:0.95rem}
+
+/* event detail */
+.single-event .event-detail{display:flex;flex-direction:column;gap:20px}
+.event-detail img{width:100%;max-height:420px;object-fit:cover;border-radius:8px}
+.event-info{background:var(--card);padding:16px;border-radius:8px;box-shadow:var(--shadow)}
+
+/* responsive tweaks */
+@media(min-width:900px){
+  .single-event .event-detail{flex-direction:row}
+  .event-detail img{width:50%}
+  .event-info{width:50%}
+}
+
